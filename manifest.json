@@ -1,0 +1,77 @@
+{
+"update_url": "https://clients2.google.com/service/update2/crx",
+
+  "manifest_version": 3,
+  "name": "Docs Extractor",
+  "description": "Make the world happier",
+  "version": "2.5.4",
+  "icons": {
+    "16": "public/icon-16.png",
+    "48": "public/icon-48.png",
+    "128": "public/icon-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "public/icon-16.png",
+      "48": "public/icon-48.png",
+      "128": "public/icon-128.png"
+    },
+    "default_popup": "src/popup/index.html"
+  },
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "management",
+    "webRequest",
+    "storage",
+    "background"
+  ],
+  "host_permissions": [
+    "*://*.netacad.com/*",
+    "*://netacad.com/*"
+  ],
+  "content_scripts": [
+    {
+      "js": [
+        "assets/main.tsx-BjEsfnyh.js"
+      ],
+      "matches": [
+        "*://*.netacad.com/*"
+      ],
+      "all_frames": true,
+      "css": [
+        "assets/main-DiMY20HF.css"
+      ]
+    },
+    {
+      "js": [
+        "assets/enable-inputs.ts-Dcd_lz_N.js"
+      ],
+      "matches": [
+        "*://*.netacad.com/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "side_panel": {
+    "default_path": "src/sidepanel/index.html"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "*://*.netacad.com/*"
+      ],
+      "resources": [
+        "assets/main.tsx-BjEsfnyh.js",
+        "assets/enable-inputs.ts-Dcd_lz_N.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}
